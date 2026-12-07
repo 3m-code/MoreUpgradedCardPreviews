@@ -66,7 +66,7 @@ public sealed class CardRewardSelectionScreenPatch : UpgradePreviewPatch<NCardRe
         foreach (var holder in children.OfType<NGridCardHolder>())
         {
             if (!GodotObject.IsInstanceValid(holder)) continue;
-            if (!showingUpgrades && !holder.CardModel.IsUpgradable) continue;
+            if (showingUpgrades && !holder.CardModel.IsUpgradable) continue;
 
             holder.SetIsPreviewingUpgrade(showingUpgrades);
         }
