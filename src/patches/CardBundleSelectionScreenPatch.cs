@@ -163,7 +163,7 @@ public sealed class CardBundleSelectionScreenPatch : UpgradePreviewPatch<NChoose
                 try
                 {
                     var upgraded = (CardModel)original.MutableClone();
-                    upgraded.UpgradeInternal();
+                    CardUpgradeCompatibility.UpgradeForPreview(upgraded);
 
                     models = (original, upgraded);
                     _previewCards.Add(card, models);
