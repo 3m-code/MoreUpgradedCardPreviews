@@ -1,6 +1,7 @@
 using System.Reflection;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;
+using MoreUpgradedCardPreviews.Compatibility;
 using MoreUpgradedCardPreviews.Patches;
 using MoreUpgradedCardPreviews.Settings;
 using STS2RitsuLib;
@@ -25,22 +26,25 @@ public static class Main
 
         var patcher = RitsuLibFramework.CreatePatcher(ModInfo.Id, "main");
         //In-combat
-        CombatPileScreenPatch.AddTo(patcher);
-        CardGeneratorSelectionScreenPatch.AddTo(patcher);
+        GameCompatibility.RegisterPatch<CombatPileScreenPatch>(patcher, CombatPileScreenPatch.AddTo);
+        GameCompatibility.RegisterPatch<CardGeneratorSelectionScreenPatch>(patcher, CardGeneratorSelectionScreenPatch.AddTo);
 
         //Post-combat
-        CardRewardSelectionScreenPatch.AddTo(patcher);
+        GameCompatibility.RegisterPatch<CardRewardSelectionScreenPatch>(patcher, CardRewardSelectionScreenPatch.AddTo);
 
         //Vanilla card selection screens
-        CardUpgradeSelectionScreenPatch.AddTo(patcher);
-        CardTransformSelectionScreenPatch.AddTo(patcher);
+        GameCompatibility.RegisterPatch<CardUpgradeSelectionScreenPatch>(patcher, CardUpgradeSelectionScreenPatch.AddTo);
+        GameCompatibility.RegisterPatch<CardTransformSelectionScreenPatch>(patcher, CardTransformSelectionScreenPatch.AddTo);
 
         //Card selection screens
-        CardRemovalSelectionScreenPatch.AddTo(patcher);
-        CardDuplicateSelectionScreenPatch.AddTo(patcher);
-        CardEnchantSelectionScreenPatch.AddTo(patcher);
-        CardBundleSelectionScreenPatch.AddTo(patcher);
-        BlitzStartingCardSelectionScreenPatch.AddTo(patcher);
+        GameCompatibility.RegisterPatch<CardRemovalSelectionScreenPatch>(patcher, CardRemovalSelectionScreenPatch.AddTo);
+        GameCompatibility.RegisterPatch<CardDuplicateSelectionScreenPatch>(patcher, CardDuplicateSelectionScreenPatch.AddTo);
+        GameCompatibility.RegisterPatch<CardEnchantSelectionScreenPatch>(patcher, CardEnchantSelectionScreenPatch.AddTo);
+        GameCompatibility.RegisterPatch<CardBundleSelectionScreenPatch>(patcher, CardBundleSelectionScreenPatch.AddTo);
+        GameCompatibility.RegisterPatch<BlitzStartingCardSelectionScreenPatch>(patcher, BlitzStartingCardSelectionScreenPatch.AddTo);
+
+        // Merchant shop
+        GameCompatibility.RegisterPatch<MerchantShopUpgradePreviewPatch>(patcher, MerchantShopUpgradePreviewPatch.AddTo);
 
         RitsuLibFramework.ApplyRequiredPatcher(patcher, DisableMod);
     }
