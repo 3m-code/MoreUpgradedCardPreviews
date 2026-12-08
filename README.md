@@ -25,6 +25,8 @@ Card generators:
 
 Card Rewards
 
+### Merchant shop
+
 ### Selection screens
 
 #### Vanilla
