@@ -1,4 +1,4 @@
-﻿using MoreUpgradedCardPreviews.Compatibility;
+using MoreUpgradedCardPreviews.Compatibility;
 using MoreUpgradedCardPreviews.Patches;
 using MoreUpgradedCardPreviews.Settings.Configs;
 using STS2RitsuLib;
@@ -28,6 +28,7 @@ public static class ModSettingsRegistry
         CardDuplicateSelectionScreenSettingsConfig.Instance.Register();
         CardEnchantSelectionScreenSettingsConfig.Instance.Register();
         CardBundleSelectionScreenSettingsConfig.Instance.Register();
+        MerchantShopSettingsConfig.Instance.Register();
         if (GameCompatibility.IsSupported<BlitzStartingCardSelectionScreenPatch>())
             BlitzStartingCardSelectionScreenSettingsConfig.Instance.Register();
     }
@@ -37,6 +38,7 @@ public static class ModSettingsRegistry
         RegisterInCombatPage();
         RegisterPostCombatPage();
         RegisterSelectionScreensPage();
+        RegisterMerchantShopPage();
     }
 
     private static void RegisterInCombatPage()
@@ -117,5 +119,24 @@ public static class ModSettingsRegistry
                     });
             },
             "selection_screens");
+    }
+
+    private static void RegisterMerchantShopPage()
+    {
+        RitsuLibFramework.RegisterModSettings(
+            ModInfo.Id,
+            page =>
+            {
+                page.WithTitle(ModSettingsText.Literal("Merchant shop"))
+                    .WithModDisplayName(ModSettingsText.Literal(ModInfo.DisplayName))
+                    .WithDescription(ModSettingsText.Literal("Settings for card offers in the merchant shop."))
+                    .WithVisibleOnHostSurfaces(ModSettingsHostSurface.All)
+                    .AddSection("merchant_cards", section => section
+                        .WithTitle(ModSettingsText.Literal("Card offers"))
+                        .AddToggle("upgrade_preview",
+                            ModSettingsText.Literal("View Upgrades in the Merchant Shop"),
+                            MerchantShopSettingsConfig.Instance.UpgradePreviewBinding));
+            },
+            "merchant_shop");
     }
 }
